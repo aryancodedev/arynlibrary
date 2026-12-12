@@ -22,16 +22,17 @@ export function NavigationHUD() {
   return (
     <div className="pointer-events-none fixed inset-0 z-40">
       {/* Discreet Top Controls */}
-      <div className="flex items-center justify-between p-4 md:p-6">
+      <div className="flex items-start justify-between gap-2 p-2 sm:items-center sm:p-4 md:p-6">
         <div className="pointer-events-auto flex items-center gap-3">
           {location !== 'entrance' && location !== 'reception' && (
             <button
               type="button"
               disabled={isLocked}
               onClick={() => navigateTo('reception')}
-              className="rounded-lg border border-[#38271F]/60 bg-[#F1E8D8]/92 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#2A1C16] shadow-sm transition hover:border-[#A88955] hover:bg-[#F1E8D8] disabled:opacity-50"
+              className="rounded-lg border border-[#38271F]/60 bg-[#F1E8D8]/92 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#2A1C16] shadow-sm transition hover:border-[#A88955] hover:bg-[#F1E8D8] disabled:opacity-50 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
             >
-              Return to Reception
+              <span className="sm:hidden">Reception</span>
+              <span className="hidden sm:inline">Return to Reception</span>
             </button>
           )}
         </div>
@@ -42,7 +43,7 @@ export function NavigationHUD() {
           </div>
         )}
 
-        <div className="pointer-events-auto flex items-center gap-3">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
           <div className="flex items-center gap-2 rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/75 px-2.5 py-1.5 text-[#E5D7BE] shadow-sm" aria-label="Music controls">
             <button
               type="button"
@@ -60,7 +61,7 @@ export function NavigationHUD() {
               value={music.volume}
               onChange={(event) => updateMusic({ volume: Number(event.target.value) })}
               aria-label="Music volume"
-              className="w-16 accent-[#C5A36A] md:w-20"
+              className="w-12 accent-[#C5A36A] sm:w-16 md:w-20"
             />
           </div>
 
@@ -68,9 +69,10 @@ export function NavigationHUD() {
             <button
               type="button"
               onClick={skipTour}
-              className="rounded-lg border border-[#A88955]/45 bg-[#2A1C16]/75 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[#E5D7BE] transition hover:border-[#A88955] hover:text-[#F1E8D8]"
+              className="rounded-lg border border-[#A88955]/45 bg-[#2A1C16]/75 px-2 py-1.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#E5D7BE] transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:px-3.5 sm:text-[10px] sm:tracking-[0.18em]"
             >
-              Skip Entrance
+              <span className="sm:hidden">Skip</span>
+              <span className="hidden sm:inline">Skip Entrance</span>
             </button>
           )}
 
@@ -78,9 +80,10 @@ export function NavigationHUD() {
             type="button"
             onClick={() => setReducedMotion(!reducedMotion)}
             aria-pressed={reducedMotion}
-            className="rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-3 py-1.5 text-[10px] uppercase tracking-[0.15em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8]"
+            className="rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-2 py-1.5 text-[9px] uppercase tracking-[0.08em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:px-3 sm:text-[10px] sm:tracking-[0.15em]"
           >
-            {reducedMotion ? 'Motion: Reduced' : 'Motion: Full'}
+            <span className="sm:hidden">{reducedMotion ? 'Reduced' : 'Motion'}</span>
+            <span className="hidden sm:inline">{reducedMotion ? 'Motion: Reduced' : 'Motion: Full'}</span>
           </button>
         </div>
       </div>

@@ -483,8 +483,8 @@ export const BOOKS_DATA = [
     title: 'The Correspondence Journal',
     subtitle: 'An Invitation to Write',
     color: '#5A2025',
-    position: [8.0, 0.85, 8.05],
-    rotation: [-Math.PI / 2, 0, 0],
+    position: [8.0, 1.04, 8.05],
+    rotation: [0, Math.PI / 2, 0],
     dimensions: [0.05, 0.42, 0.3],
     spreads: [
       {

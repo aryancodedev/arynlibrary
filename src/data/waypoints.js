@@ -52,8 +52,8 @@ export const WAYPOINTS = {
     },
   },
   contact: {
-    position: [5.5, 1.45, 10.0],
-    target: [8.0, 1.1, 8.0],
+    position: [10.2, 1.45, 10.0],
+    target: [8.0, 1.15, 8.0],
     duration: 1.7,
     aisleEntry: {
       position: [2.2, 1.55, 8.0],

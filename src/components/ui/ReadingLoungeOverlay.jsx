@@ -40,11 +40,11 @@ export function ReadingLoungeOverlay() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 10 }}
           transition={{ duration: 0.35 }}
-          className="pointer-events-auto fixed bottom-4 left-4 right-4 z-30 mx-auto max-w-xl rounded-lg border border-[#38271F]/40 bg-[#F1E8D8]/95 p-5 text-[#2A1C16] shadow-[0_16px_42px_rgba(12,8,5,0.4)] md:bottom-8"
+          className="pointer-events-auto fixed bottom-2 left-2 right-2 z-30 mx-auto max-w-xl rounded-lg border border-[#38271F]/40 bg-[#F1E8D8]/95 p-3 text-[#2A1C16] shadow-[0_16px_42px_rgba(12,8,5,0.4)] sm:bottom-4 sm:p-5 md:bottom-8"
         >
           {showThankYou ? (
             <div className="py-2 text-center">
-              <p className="font-serif text-2xl font-medium text-[#2A1C16]">
+              <p className="font-serif text-xl font-medium text-[#2A1C16] sm:text-2xl">
                 Thank you for visiting{visitorName ? `, ${visitorName}` : ''}.
               </p>
               <p className="mt-1.5 font-sans text-xs text-[#38271F]/80">
@@ -72,7 +72,7 @@ export function ReadingLoungeOverlay() {
                 <button
                   type="button"
                   onClick={() => updateMusic({ focusMode: !music.focusMode })}
-                  className={`rounded-md border px-3 py-1 font-sans text-[11px] font-medium transition ${
+                    className={`rounded-md border px-2 py-1 font-sans text-[10px] font-medium transition sm:px-3 sm:text-[11px] ${
                     music.focusMode
                       ? 'border-[#2A1C16] bg-[#2A1C16] text-[#F1E8D8]'
                       : 'border-[#38271F]/35 text-[#2A1C16] hover:bg-[#E5D7BE]'

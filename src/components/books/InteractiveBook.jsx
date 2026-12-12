@@ -238,6 +238,7 @@ export function InteractiveBook({ book }) {
   const pageW = 0.31;
   const pageH = 0.44;
   const pageDepth = 0.014;
+  const pageDistanceFactor = 0.4;
 
   const leftCurvedGeo = useMemo(() => createCurvedPageGeometry(pageW, pageH, 'left'), []);
   const rightCurvedGeo = useMemo(() => createCurvedPageGeometry(pageW, pageH, 'right'), []);
@@ -356,7 +357,7 @@ export function InteractiveBook({ book }) {
       const extractedPos = slotPos.clone().add(extractOffset);
 
       const isMobileView = size.width < 640;
-      const readDist = isMobileView ? 1.05 : 0.74;
+      const readDist = isMobileView ? 1.28 : 0.74;
       const camForward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       const readPos = camera.position.clone().add(camForward.multiplyScalar(readDist));
       const readEuler = new THREE.Euler().setFromQuaternion(camera.quaternion);
@@ -657,7 +658,7 @@ export function InteractiveBook({ book }) {
           </mesh>
           {isOpen && activeSpread && (
             <group position={[-pageW / 2, 0, pageDepth / 2 + 0.011]}>
-              <Html transform distanceFactor={0.4} zIndexRange={[40, 0]}>
+              <Html transform distanceFactor={pageDistanceFactor} zIndexRange={[40, 0]}>
                 <BookPageContent
                   side="left"
                   pageData={activeSpread.left}
@@ -711,7 +712,7 @@ export function InteractiveBook({ book }) {
           </mesh>
           {isOpen && activeSpread && (
             <group position={[pageW / 2, 0, pageDepth / 2 + 0.011]}>
-              <Html transform distanceFactor={0.4} zIndexRange={[40, 0]}>
+              <Html transform distanceFactor={pageDistanceFactor} zIndexRange={[40, 0]}>
                 <BookPageContent
                   side="right"
                   pageData={activeSpread.right}

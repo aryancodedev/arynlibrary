@@ -158,7 +158,7 @@ export function ReceptionDialogue({ headPos }) {
             transition={{ duration: 0.3, ease: 'easeOut' }}
             style={
               isMobile
-                ? { left: '50%', transform: 'translateX(-50%)', top: 64, width: 'min(320px, calc(100vw - 32px))' }
+                ? { left: 16, top: 64, width: 'min(320px, calc(100vw - 32px))' }
                 : { left: bubbleLeft, top: bubbleTop, width: bubbleW }
             }
             className="pointer-events-auto fixed rounded-lg border border-[#38271F]/35 bg-[#F1E8D8] px-5 py-3 text-center text-[#2A1C16] shadow-[0_8px_24px_rgba(20,14,10,0.24)]"
