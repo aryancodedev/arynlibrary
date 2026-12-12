@@ -10,10 +10,6 @@ export function NavigationHUD() {
   const navigateTo = useLibraryStore((s) => s.navigateTo);
   const skipTour = useLibraryStore((s) => s.skipTour);
   const setReducedMotion = useLibraryStore((s) => s.setReducedMotion);
-  const qualityMode = useLibraryStore((s) => s.qualityMode);
-  const qualityLevel = useLibraryStore((s) => s.qualityLevel);
-  const setQualityMode = useLibraryStore((s) => s.setQualityMode);
-  const setQualityLevel = useLibraryStore((s) => s.setQualityLevel);
   const music = useLibraryStore((s) => s.music);
   const updateMusic = useLibraryStore((s) => s.updateMusic);
 
@@ -22,17 +18,6 @@ export function NavigationHUD() {
   const showSkip =
     location === 'entrance' ||
     (location === 'reception' && navigationStatus === 'traveling');
-
-  const cycleQuality = () => {
-    if (qualityMode === 'auto') {
-      setQualityMode('manual');
-      setQualityLevel(qualityLevel === 'high' ? 'medium' : qualityLevel);
-      return;
-    }
-    if (qualityLevel === 'high') setQualityLevel('medium');
-    else if (qualityLevel === 'medium') setQualityLevel('low');
-    else setQualityMode('auto');
-  };
 
   return (
     <div className="pointer-events-none fixed inset-0 z-40">
@@ -101,14 +86,6 @@ export function NavigationHUD() {
             <span className="hidden sm:inline">{reducedMotion ? 'Motion: Reduced' : 'Motion: Full'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={cycleQuality}
-            aria-label="Change rendering quality"
-            className="hidden min-h-11 rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-3 py-1.5 text-[9px] uppercase tracking-[0.08em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8] md:block md:min-h-0 md:text-[10px] md:tracking-[0.15em]"
-          >
-            Quality: {qualityMode === 'auto' ? 'Auto' : qualityLevel}
-          </button>
         </div>
       </div>
 
