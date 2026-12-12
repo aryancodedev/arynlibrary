@@ -119,7 +119,7 @@ export function ReceptionDialogue({ headPos }) {
   };
 
   // Speech bubble anchored directly above the receptionist's head
-  const bubbleW = dialogueState === 'ask_name' ? 300 : 272;
+  const bubbleW = dialogueState === 'ask_name' ? 360 : 272;
   const bubbleLeft = clamp(rawHeadX - bubbleW / 2, padX, viewport.w - bubbleW - padX);
   const bubbleTop =
     dialogueState === 'choose_destination'
@@ -185,17 +185,17 @@ export function ReceptionDialogue({ headPos }) {
                   autoFocus
                   className="w-full rounded border border-[#38271F]/30 bg-[#FAF6EE] px-3 py-1.5 text-center font-serif text-base text-[#2A1C16] placeholder:italic placeholder:text-[#38271F]/45 focus:border-[#A88955] focus:outline-none"
                 />
-                <div className="flex items-center justify-center gap-3 pt-0.5">
+                <div className="flex flex-nowrap items-center justify-center gap-3 pt-0.5">
                   <button
                     type="submit"
-                    className="rounded-md bg-[#2A1C16] px-4 py-1.5 font-sans text-[11px] font-medium tracking-[0.08em] text-[#F1E8D8] transition hover:bg-[#38271F]"
+                    className="shrink-0 whitespace-nowrap rounded-md bg-[#2A1C16] px-4 py-1.5 font-sans text-[11px] font-medium tracking-[0.08em] text-[#F1E8D8] transition hover:bg-[#38271F]"
                   >
                     Sign Register
                   </button>
                   <button
                     type="button"
                     onClick={handleSkipName}
-                    className="px-2 py-1 font-sans text-[11px] text-[#38271F]/75 underline decoration-[#A88955]/60 underline-offset-4 transition hover:text-[#2A1C16]"
+                    className="shrink-0 whitespace-nowrap px-2 py-1 font-sans text-[11px] text-[#38271F]/75 underline decoration-[#A88955]/60 underline-offset-4 transition hover:text-[#2A1C16]"
                   >
                     Continue without name
                   </button>
