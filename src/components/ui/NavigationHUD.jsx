@@ -10,6 +10,8 @@ export function NavigationHUD() {
   const navigateTo = useLibraryStore((s) => s.navigateTo);
   const skipTour = useLibraryStore((s) => s.skipTour);
   const setReducedMotion = useLibraryStore((s) => s.setReducedMotion);
+  const music = useLibraryStore((s) => s.music);
+  const updateMusic = useLibraryStore((s) => s.updateMusic);
 
   const isLocked = navigationStatus !== 'idle' || animationStatus !== 'idle' || Boolean(selectedBookId);
   const isAtShelf = ['about', 'projects', 'skills', 'contact'].includes(location) && !isLocked;
@@ -41,6 +43,27 @@ export function NavigationHUD() {
         )}
 
         <div className="pointer-events-auto flex items-center gap-3">
+          <div className="flex items-center gap-2 rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/75 px-2.5 py-1.5 text-[#E5D7BE] shadow-sm" aria-label="Music controls">
+            <button
+              type="button"
+              onClick={() => updateMusic({ isPlaying: !music.isPlaying })}
+              aria-label={music.isPlaying ? 'Pause music' : 'Play music'}
+              className="font-sans text-[11px] font-semibold transition hover:text-[#C5A36A]"
+            >
+              {music.isPlaying ? '❚❚' : '▶'}
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.05"
+              value={music.volume}
+              onChange={(event) => updateMusic({ volume: Number(event.target.value) })}
+              aria-label="Music volume"
+              className="w-16 accent-[#C5A36A] md:w-20"
+            />
+          </div>
+
           {showSkip && (
             <button
               type="button"

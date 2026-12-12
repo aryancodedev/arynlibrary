@@ -1,4 +1,29 @@
 import { motion } from 'motion/react';
+import { useState } from 'react';
+import html5Logo from '../../assets/html5.svg';
+import javascriptLogo from '../../assets/javascript.svg';
+import reactLogo from '../../assets/react.svg';
+import tailwindLogo from '../../assets/tailwindcss (1).svg';
+import nodeLogo from '../../assets/nodejs.svg';
+import expressLogo from '../../assets/express.svg';
+import postgresqlLogo from '../../assets/postgresql.svg';
+import supabaseLogo from '../../assets/supabase.svg';
+import gitLogo from '../../assets/git.svg';
+import viteLogo from '../../assets/vite.svg';
+import socketIoLogo from '../../assets/socketdotio.svg';
+import vercelLogo from '../../assets/vercel.svg';
+import cLogo from '../../assets/c.svg';
+import javaLogo from '../../assets/java.svg';
+import pythonLogo from '../../assets/python.svg';
+import flutterLogo from '../../assets/flutter.svg';
+import threeJsLogo from '../../assets/threejs.svg';
+import reactThreeFiberLogo from '../../assets/react-three-fiber.svg';
+import gsapLogo from '../../assets/gsap.svg';
+import programmingIllustration from '../../assets/programming.svg';
+import threeDIllustration from '../../assets/3d.svg';
+import githubLogo from '../../assets/github.svg';
+import linkedinLogo from '../../assets/linkedin.svg';
+import mailLogo from '../../assets/mail.svg';
 
 function KineticHeading({ text, size = 'text-[22px]' }) {
   const words = text.split(' ');
@@ -303,7 +328,97 @@ function ProjectContribution({ text }) {
 }
 
 function ProjectList({ items, className = '' }) {
-  return <div className={`space-y-1.5 ${className}`}>{items.map((item, idx) => <motion.div key={item} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .22 + idx * .07 }} className="flex items-start gap-2 border-b border-[#38271F]/12 pb-1 font-sans text-[10px] leading-snug text-[#38271F]"><span className="font-mono text-[8px] text-[#A88955]">0{idx + 1}</span><span>{item}</span></motion.div>)}</div>;
+  return <div className={`space-y-0.5 ${className}`}>{items.map((item, idx) => <motion.div key={item} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .22 + idx * .07 }} className="flex items-start gap-2 border-b border-[#38271F]/12 pb-0.5 font-sans text-[9.5px] leading-snug text-[#38271F]"><span className="font-mono text-[8px] text-[#A88955]">0{idx + 1}</span><span>{item}</span></motion.div>)}</div>;
+}
+
+function WaxSeal() {
+  return <motion.div initial={{ scale: 1.35, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.65, delay: 0.3, type: 'spring', stiffness: 180 }} className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full border-4 border-[#7e3035] bg-[#8f343b] shadow-[inset_0_0_0_2px_rgba(244,214,171,.28),3px_5px_8px_rgba(42,28,22,.22)]">
+    <span className="font-serif text-2xl italic text-[#e7b88e]">A</span>
+    <span className="absolute inset-1 rounded-full border border-[#d59672]/50" />
+  </motion.div>;
+}
+
+function EnvelopeMotif() {
+  return <motion.div initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, delay: 0.16 }} className="relative mx-auto mt-5 h-28 w-48 border border-[#8f7242]/55 bg-[#fbf3df] shadow-[3px_5px_0_rgba(90,32,37,.12)]">
+    <div className="absolute inset-0 border-[12px] border-transparent border-t-[#d9c39f]" />
+    <div className="absolute inset-x-0 bottom-0 h-1/2 border-t border-[#8f7242]/30 bg-[#f3e4c7] [clip-path:polygon(0_0,50%_65%,100%_0,100%_100%,0_100%)]" />
+    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"><WaxSeal /></div>
+  </motion.div>;
+}
+
+function ContactMark({ label }) {
+  const logos = { GitHub: githubLogo, LinkedIn: linkedinLogo, Email: mailLogo };
+  return <img src={logos[label]} alt="" aria-hidden="true" className="h-8 w-8 object-contain" />;
+}
+
+function ContactPage({ pageData }) {
+  const [copied, setCopied] = useState(false);
+  const email = pageData.email;
+  const copyEmail = async () => {
+    if (!email || !navigator.clipboard) return;
+    await navigator.clipboard.writeText(email);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  if (pageData.type === 'contactInvitation') return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">Private correspondence / 01</p><h2 className="mt-3 font-serif text-[28px] font-semibold leading-[.96] text-[#5a2025]">{pageData.heading}</h2><EnvelopeMotif /><p className="mt-5 font-serif text-[13px] italic leading-relaxed">{pageData.body}</p><p className="mt-4 font-sans text-[8px] uppercase tracking-[0.16em] text-[#8f7242]">SEALED WITH INTENTION</p></div>;
+  if (pageData.type === 'contactWrite') return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">The address book / 02</p><h2 className="mt-3 font-serif text-[28px] font-semibold leading-none text-[#5a2025]">Write to me.</h2><div className="mt-5 border-y border-[#8f7242]/45 py-5 text-center"><ContactMark label="Email" /><p className="mt-2 font-serif text-[17px] italic text-[#5a2025]">{email || 'The address is not yet recorded.'}</p><p className="mt-2 font-sans text-[8px] uppercase tracking-[0.12em] text-[#8f7242]">{email ? 'A direct line' : 'Please check back for a verified address'}</p></div><div className="mt-4 flex gap-2"><a aria-disabled={!email} className={`flex-1 rounded-sm border border-[#5a2025]/35 px-2 py-1.5 text-center font-sans text-[9px] font-semibold ${email ? 'bg-[#5a2025] text-[#f5ecd9]' : 'pointer-events-none opacity-40'}`} href={email ? `mailto:${email}` : undefined}>Open mail</a><button type="button" disabled={!email} onClick={copyEmail} className="flex-1 rounded-sm border border-[#8f7242]/60 px-2 py-1.5 font-sans text-[9px] font-semibold text-[#5a2025] disabled:opacity-40">{copied ? 'Copied' : 'Copy address'}</button></div><p className="mt-4 font-serif text-[10px] italic text-[#8f7242]">No message form is presented without a real delivery service.</p></div>;
+  if (pageData.type === 'contactNetwork') return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">Postal markings / 03</p><h2 className="mt-3 font-serif text-[27px] font-semibold leading-none text-[#5a2025]">{pageData.heading}</h2><div className="mt-5 space-y-2">{pageData.links.length ? pageData.links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="flex items-center gap-3 border-b border-[#8f7242]/35 py-2 font-serif text-[15px] text-[#5a2025]"><ContactMark label={link.label} /><span className="flex-1">{link.label}</span><span className="font-sans text-[9px] uppercase tracking-widest">Open ↗</span></a>) : <div className="border-y border-[#8f7242]/45 py-6 text-center"><WaxSeal /><p className="mt-3 font-serif text-[14px] italic">No verified profiles are recorded in the current archive.</p></div>}</div><p className="mt-4 font-sans text-[8px] uppercase tracking-[0.14em] text-[#8f7242]">Only authenticated destinations belong here.</p></div>;
+  if (pageData.type === 'contactCollaborate') return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">A note on possibilities / 04</p><h2 className="mt-3 font-serif text-[28px] font-semibold leading-none text-[#5a2025]">{pageData.heading}</h2><p className="mt-4 font-serif text-[12px] leading-relaxed">{pageData.body}</p><div className="mt-4 space-y-1.5">{pageData.interests.map((interest, idx) => <motion.div key={interest} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .25 + idx * .08 }} className="border-l-2 border-[#8f343b] pl-2 font-sans text-[9px] text-[#5a2025]">{interest}</motion.div>)}</div></div>;
+  if (pageData.type === 'contactClosing') return <div className="flex flex-1 flex-col justify-center bg-[#5a2025] px-2 text-[#f5ecd9]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#e1b887]">Final folio / 05</p><h2 className="mt-5 font-serif text-[31px] font-semibold leading-[.94]">{pageData.heading}</h2><motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1 }} className="my-6 h-px origin-left bg-[#d9ad75]" /><p className="font-serif text-[14px] italic leading-relaxed text-[#f2ddbf]">{pageData.body}</p><div className="mt-8 self-end"><WaxSeal /></div></div>;
+  if (pageData.type === 'contactColophon') return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-2 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">Postscript</p><h2 className="mt-4 font-serif text-[27px] font-semibold leading-none text-[#5a2025]">{pageData.heading}</h2><div className="my-6 border-y border-[#8f7242]/40 py-6 text-center"><EnvelopeMotif /></div><p className="font-serif text-[13px] italic leading-relaxed">{pageData.body}</p><p className="mt-5 font-sans text-[8px] uppercase tracking-[0.15em] text-[#8f7242]">Royal Archive · correspondence journal</p></div>;
+  return null;
+}
+
+const SKILL_DETAILS = {
+  'JavaScript (ES6+)': { mark: 'JS', tone: '#d7a52d', logoSrc: javascriptLogo, description: 'Language for interactive browser behaviour and application logic.' },
+  React: { mark: 'R', tone: '#3aa6c9', logoSrc: reactLogo, description: 'Component model for composing responsive user interfaces.' },
+  'Tailwind CSS': { mark: 'TW', tone: '#38a6b8', logoSrc: tailwindLogo, description: 'Utility-first styling for consistent, responsive visual systems.' },
+  HTML5: { mark: '5', tone: '#d75a35', logoSrc: html5Logo, description: 'Semantic structure for accessible, well-formed interfaces.' },
+  C: { mark: 'C', tone: '#5b88b2', logoSrc: cLogo, description: 'Building a foundation in programming logic, memory and structured problem solving.' },
+  Java: { mark: '☕', tone: '#e76f34', logoSrc: javaLogo, description: 'Object-oriented programming, application structure and core programming concepts.' },
+  Python: { mark: 'Py', tone: '#3776ab', logoSrc: pythonLogo, description: 'A versatile language for scripting, data processing and computer vision.' },
+  Flutter: { mark: 'F', tone: '#02569b', logoSrc: flutterLogo, description: 'Building cross-platform mobile interfaces with Flutter.' },
+  'Three.js': { mark: '3D', tone: '#222222', logoSrc: threeJsLogo, description: 'WebGL toolkit for real-time scenes, lights, and materials.' },
+  'React Three Fiber': { mark: 'R3F', tone: '#3aa6c9', logoSrc: reactThreeFiberLogo, description: 'React renderer that brings declarative components into 3D.' },
+  GSAP: { mark: 'GS', tone: '#78a942', logoSrc: gsapLogo, description: 'Timeline-based motion for precise interface choreography.' },
+  Motion: { mark: 'M', tone: '#7655a8', description: 'Spring and gesture animation for expressive interface details.' },
+  'Node.js': { mark: 'N', tone: '#568d4b', logoSrc: nodeLogo, description: 'JavaScript runtime for services, tooling, and event-driven work.' },
+  Express: { mark: 'ex', tone: '#303030', logoSrc: expressLogo, description: 'Minimal server framework for routes, middleware, and APIs.' },
+  PostgreSQL: { mark: 'PG', tone: '#3c658c', logoSrc: postgresqlLogo, description: 'Relational database for structured, dependable application data.' },
+  Supabase: { mark: 'S', tone: '#3d9b76', logoSrc: supabaseLogo, description: 'Hosted data services that accelerate full-stack prototypes.' },
+  Vite: { mark: 'V', tone: '#7564c8', logoSrc: viteLogo, description: 'Fast development server and production build pipeline.' },
+  Git: { mark: 'git', tone: '#dc573a', logoSrc: gitLogo, description: 'Version control for deliberate, traceable software changes.' },
+  'Socket.IO': { mark: 'io', tone: '#171717', logoSrc: socketIoLogo, description: 'Real-time transport for connected, event-driven applications.' },
+  Vercel: { mark: '▲', tone: '#171717', logoSrc: vercelLogo, description: 'Deployment platform for shipping fast, production-ready web experiences.' },
+};
+
+function BrandMark({ skill, size = 'md' }) {
+  const detail = SKILL_DETAILS[skill] || { mark: '?', tone: '#8f7242' };
+  const compact = size === 'sm';
+  return <svg aria-hidden="true" viewBox="0 0 48 48" className={`${compact ? 'h-7 w-7' : 'h-10 w-10'} shrink-0`}>
+    <rect x="1" y="1" width="46" height="46" rx="10" fill="#fbf3df" stroke={detail.tone} strokeWidth="2" />
+    <circle cx="39" cy="9" r="3" fill={detail.tone} opacity=".8" />
+    {detail.logoSrc ? <image href={detail.logoSrc} x="12" y="12" width="24" height="24" /> : <text x="24" y="29" textAnchor="middle" fill={detail.tone} fontFamily="Manrope, sans-serif" fontSize={detail.mark.length > 2 ? '9' : '15'} fontWeight="700">{detail.mark}</text>}
+  </svg>;
+}
+
+function SkillDiagram({ visual }) {
+  if (visual === 'programming') return <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }} className="relative mt-4"><motion.img src={programmingIllustration} alt="Programming language editorial illustration" className="h-[132px] w-full object-contain" animate={{ y: [0, -2, 0] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }} /><span className="absolute right-3 top-2 font-mono text-[8px] tracking-[0.16em] text-[#8f343b]">&lt;/&gt; 01</span></motion.div>;
+  if (visual === 'motion') return <motion.div initial={{ opacity: 0, scale: .96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .65 }} className="relative mt-4"><motion.img src={threeDIllustration} alt="Three dimensional motion editorial illustration" className="h-[132px] w-full object-contain" animate={{ rotate: [0, 1.5, 0, -1.5, 0], y: [0, -2, 0] }} transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }} /><span className="absolute right-3 top-2 font-mono text-[8px] tracking-[0.16em] text-[#7655a8]">XYZ / 02</span></motion.div>;
+  if (visual === 'interface') return <svg viewBox="0 0 240 102" className="mt-4 h-[102px] w-full" aria-label="Interface layers diagram" role="img"><path d="M18 76h204M34 60h172M51 43h138M68 26h104" stroke="#8f343b" strokeOpacity=".3" strokeDasharray="2 4" /><motion.path d="M34 60h172M51 43h138" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .9 }} stroke="#8f343b" fill="none" /><circle cx="34" cy="60" r="5" fill="#f5ecd9" stroke="#8f343b" /><circle cx="103" cy="43" r="5" fill="#f5ecd9" stroke="#8f343b" /><circle cx="172" cy="26" r="5" fill="#f5ecd9" stroke="#8f343b" /><text x="120" y="96" textAnchor="middle" fill="#8f7242" fontSize="8" letterSpacing="2">STRUCTURE · STYLE · BEHAVIOUR</text></svg>;
+  if (visual === 'backend') return <svg viewBox="0 0 240 102" className="mt-4 h-[102px] w-full" aria-label="Request processing diagram" role="img"><motion.path d="M22 51h196" stroke="#3c658c" strokeDasharray="4 5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} /><g fill="#f5ecd9" stroke="#3c658c"><rect x="18" y="34" width="40" height="34" rx="4" /><rect x="100" y="34" width="40" height="34" rx="4" /><rect x="182" y="34" width="40" height="34" rx="4" /></g><text x="38" y="55" textAnchor="middle" fill="#3c658c" fontSize="8">REQUEST</text><text x="120" y="55" textAnchor="middle" fill="#3c658c" fontSize="8">ROUTE</text><text x="202" y="55" textAnchor="middle" fill="#3c658c" fontSize="8">DATA</text><text x="120" y="96" textAnchor="middle" fill="#8f7242" fontSize="8" letterSpacing="2">VALIDATE · SERVE · PERSIST</text></svg>;
+  return <svg viewBox="0 0 240 102" className="mt-4 h-[102px] w-full" aria-label="Development workflow diagram" role="img"><path d="M24 52h192" stroke="#8f343b" strokeDasharray="3 5" /><g fill="#f5ecd9" stroke="#8f343b"><circle cx="30" cy="52" r="12" /><circle cx="88" cy="52" r="12" /><circle cx="146" cy="52" r="12" /><circle cx="204" cy="52" r="12" /></g><text x="30" y="77" textAnchor="middle" fill="#8f343b" fontSize="7">WRITE</text><text x="88" y="77" textAnchor="middle" fill="#8f343b" fontSize="7">TEST</text><text x="146" y="77" textAnchor="middle" fill="#8f343b" fontSize="7">PROFILE</text><text x="204" y="77" textAnchor="middle" fill="#8f343b" fontSize="7">SHIP</text><text x="120" y="96" textAnchor="middle" fill="#8f7242" fontSize="8" letterSpacing="2">ITERATE · MEASURE · RELEASE</text></svg>;
+}
+
+function SkillsEditorialPage({ pageData }) {
+  const chapterNumber = { interface: '1', backend: '2', programming: '3', motion: '4', tooling: '5' }[pageData.visual] || '1';
+  return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><div className="flex items-center justify-between"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">Technical encyclopedia / {pageData.visual}</p><span className="font-serif text-[23px] text-[#d9ad75]">0{chapterNumber}</span></div><h2 className="mt-3 font-serif text-[30px] font-semibold leading-[.9] text-[#5a2025]">{pageData.heading}</h2><div className="mt-3 h-px w-20 bg-[#8f343b]" /><HighlightedBody body={pageData.body} highlight={pageData.highlight} /><SkillDiagram visual={pageData.visual} /><p className="mt-3 border-l-2 border-[#d9ad75] pl-2 font-serif text-[11px] italic text-[#8f7242]">A working vocabulary for the systems behind the interface.</p></div>;
+}
+
+function SkillsInventoryPage({ pageData }) {
+  let skillIndex = 0;
+  return <div className="flex flex-1 flex-col justify-center bg-[#f5ecd9] px-1 text-[#38271f]"><p className="font-sans text-[8px] uppercase tracking-[0.2em] text-[#8f343b]">{pageData.chapter}</p><h2 className="mt-2 font-serif text-[25px] font-semibold leading-none text-[#5a2025]">{pageData.heading}</h2><div className="mt-3 space-y-3">{pageData.skillGroups.map((group) => <section key={group.category}><p className="mb-1 font-sans text-[7px] uppercase tracking-[0.16em] text-[#8f7242]">{group.category}</p><div className="grid grid-cols-2 gap-x-2 gap-y-2">{group.items.map((skill) => { const detail = SKILL_DETAILS[skill]; const idx = skillIndex++; return <motion.div key={skill} initial={{ opacity: 0, scale: .45, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} whileHover={{ y: -3, rotate: idx % 2 ? 1 : -1 }} transition={{ type: 'spring', stiffness: 380, damping: 13, delay: .2 + idx * .08 }} className="group border-b border-[#8f7242]/35 pb-2"><div className="flex items-center gap-2"><BrandMark skill={skill} size="sm" /><span className="font-sans text-[9px] font-semibold leading-tight text-[#5a2025]">{skill}</span></div><p className="mt-1 pl-9 font-sans text-[7.5px] leading-snug text-[#8f7242]">{detail?.description}</p></motion.div>; })}</div></section>)}</div><div className="mt-3 h-px bg-[#8f343b]/35" /><p className="mt-2 font-serif text-[10px] italic text-[#8f7242]">Each tool is a small decision about clarity, speed, or reach.</p></div>;
 }
 
 export function BookPageContent({
@@ -406,6 +521,10 @@ export function BookPageContent({
   const renderSpecializedBody = () => {
     if (isTurning) return null;
 
+    if (pageData.type === 'skillsEditorial') return <SkillsEditorialPage pageData={pageData} />;
+    if (pageData.type === 'skillsInventory') return <SkillsInventoryPage pageData={pageData} />;
+    if (pageData.type?.startsWith('contact')) return <ContactPage pageData={pageData} />;
+
     if (pageData.type === 'works') return <WorksPage pageData={pageData} />;
 
     if (pageData.type === 'whiteboardIntro') {
@@ -437,10 +556,10 @@ export function BookPageContent({
       return <div className="mt-1 flex flex-1 flex-col justify-center text-[#24504D]"><p className="font-sans text-[8px] uppercase tracking-[0.18em] text-[#2B6660]">SECURITY REGISTER / MESSAGE INTEGRITY</p><KineticHeading text={pageData.heading} size="text-[23px]" /><WhiteboardArtifact variant="security" /><p className="mt-3 font-sans text-[10px] leading-relaxed">{pageData.body}</p><div className="mt-3 flex flex-wrap gap-1.5"><span className="border border-[#2B6660]/35 px-2 py-1 font-mono text-[8px]">TURNSTILE</span><span className="border border-[#2B6660]/35 px-2 py-1 font-mono text-[8px]">VALIDATE</span><span className="border border-[#2B6660]/35 px-2 py-1 font-mono text-[8px]">RATE LIMIT</span></div></div>;
     }
     if (pageData.type === 'whiteboardDetails') {
-      return <div className="mt-1 flex flex-1 flex-col justify-center text-[#24504D]"><p className="font-sans text-[8px] uppercase tracking-[0.18em] text-[#2B6660]">DETAILS / FINAL FOLIO</p><KineticHeading text={pageData.heading} size="text-[24px]" /><ProjectList items={pageData.features} className="mt-3" /><ProjectContribution text={pageData.contribution} /><p className="mt-3 font-mono text-[8px] leading-relaxed text-[#2B6660]">{pageData.linkNote}</p></div>;
+      return <div className="mt-1 flex flex-1 flex-col justify-center text-[#24504D]"><p className="font-sans text-[8px] uppercase tracking-[0.18em] text-[#2B6660]">DETAILS / FINAL FOLIO</p><KineticHeading text={pageData.heading} size="text-[24px]" /><ProjectList items={pageData.features} className="mt-3" /><ProjectContribution text={pageData.contribution} /></div>;
     }
     if (pageData.type === 'whiteboardStack') {
-      return <div className="mt-1 flex flex-1 flex-col justify-center text-[#24504D]"><p className="font-sans text-[8px] uppercase tracking-[0.18em] text-[#2B6660]">TECHNOLOGY LEDGER / VERIFIED STACK</p><KineticHeading text={pageData.heading} size="text-[24px]" /><p className="mt-2 font-serif text-[12px] leading-relaxed">{pageData.body}</p><div className="mt-4 grid grid-cols-2 gap-2">{pageData.tech.map((item, idx) => <motion.div key={item} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .18 + idx * .08 }} className="border border-[#2B6660]/35 bg-[#E7F0EA] p-2 font-mono text-[9px] text-[#24504D]"><span className="mr-1 text-[#C5A36A]">0{idx + 1}</span>{item}</motion.div>)}</div><p className="mt-4 font-mono text-[8px] leading-relaxed text-[#2B6660]">{pageData.linkNote}</p></div>;
+      return <div className="mt-1 flex flex-1 flex-col justify-center text-[#24504D]"><p className="font-sans text-[8px] uppercase tracking-[0.18em] text-[#2B6660]">TECHNOLOGY LEDGER / VERIFIED STACK</p><KineticHeading text={pageData.heading} size="text-[24px]" /><p className="mt-2 font-serif text-[12px] leading-relaxed">{pageData.body}</p><div className="mt-4 grid grid-cols-2 gap-2">{pageData.tech.map((item, idx) => <motion.div key={item} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .18 + idx * .08 }} className="border border-[#2B6660]/35 bg-[#E7F0EA] p-2 font-mono text-[9px] text-[#24504D]"><span className="mr-1 text-[#C5A36A]">0{idx + 1}</span>{item}</motion.div>)}</div></div>;
     }
 
     if (pageData.type === 'blackoutIntro') {
@@ -459,7 +578,7 @@ export function BookPageContent({
       return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#E7D9C7] p-1 text-[#3A2024]"><p className="font-mono text-[8px] uppercase tracking-[0.18em] text-[#7D343A]">DETAILS / EVIDENCE INDEX</p><KineticHeading text={pageData.heading} size="text-[23px]" /><ProjectList items={pageData.features} className="mt-3" /><ProjectContribution text={pageData.contribution} /></div>;
     }
     if (pageData.type === 'blackoutClosing') {
-      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#242022] p-3 text-[#E4D5C2]"><span className="font-mono text-[8px] text-[#C0716D]">FINAL REPORT / 02</span><h2 className="mt-3 font-mono text-[21px] leading-tight tracking-[0.12em]">{pageData.heading}</h2><div className="my-5 h-px bg-[#7D343A]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p><p className="mt-4 font-mono text-[8px] leading-relaxed text-[#C0716D]">{pageData.linkNote}</p></div>;
+      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#242022] p-3 text-[#E4D5C2]"><span className="font-mono text-[8px] text-[#C0716D]">FINAL REPORT / 02</span><h2 className="mt-3 font-mono text-[21px] leading-tight tracking-[0.12em]">{pageData.heading}</h2><div className="my-5 h-px bg-[#7D343A]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p></div>;
     }
 
     if (pageData.type === 'lunarIntro') {
@@ -478,7 +597,7 @@ export function BookPageContent({
       return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#E7E9ED] p-1 text-[#3B4868]"><p className="font-sans text-[8px] uppercase tracking-[0.18em]">DETAILS / OBSERVATION INDEX</p><KineticHeading text={pageData.heading} size="text-[24px]" /><ProjectList items={pageData.features} className="mt-3" /><ProjectContribution text={pageData.contribution} /></div>;
     }
     if (pageData.type === 'lunarClosing') {
-      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#E7E9ED] p-3 text-[#3B4868]"><span className="font-mono text-[8px] text-[#56627D]">RESEARCH LOG / 03</span><h2 className="mt-3 font-serif text-[25px] leading-tight">{pageData.heading}</h2><div className="my-5 h-px bg-[#A88955]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p><p className="mt-4 font-mono text-[8px] leading-relaxed text-[#56627D]">{pageData.linkNote}</p></div>;
+      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#E7E9ED] p-3 text-[#3B4868]"><span className="font-mono text-[8px] text-[#56627D]">RESEARCH LOG / 03</span><h2 className="mt-3 font-serif text-[25px] leading-tight">{pageData.heading}</h2><div className="my-5 h-px bg-[#A88955]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p></div>;
     }
 
     if (pageData.type === 'cycloneIntro') {
@@ -497,7 +616,7 @@ export function BookPageContent({
       return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#DDE8E6] p-1 text-[#416B73]"><p className="font-sans text-[8px] uppercase tracking-[0.18em]">DETAILS / OPERATIONAL INDEX</p><KineticHeading text={pageData.heading} size="text-[24px]" /><ProjectList items={pageData.features} className="mt-3" /><ProjectContribution text={pageData.contribution} /></div>;
     }
     if (pageData.type === 'cycloneClosing') {
-      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#DDE8E6] p-3 text-[#416B73]"><span className="font-mono text-[8px] text-[#B04F46]">FIELD ATLAS / 04</span><h2 className="mt-3 font-serif text-[25px] leading-tight">{pageData.heading}</h2><div className="my-5 h-px bg-[#B04F46]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p><p className="mt-4 font-mono text-[8px] leading-relaxed text-[#416B73]">{pageData.linkNote}</p></div>;
+      return <div className="mt-1 flex flex-1 flex-col justify-center bg-[#DDE8E6] p-3 text-[#416B73]"><span className="font-mono text-[8px] text-[#B04F46]">FIELD ATLAS / 04</span><h2 className="mt-3 font-serif text-[25px] leading-tight">{pageData.heading}</h2><div className="my-5 h-px bg-[#B04F46]" /><p className="font-serif text-[14px] leading-relaxed">{pageData.body}</p></div>;
     }
 
     if (pageData.type === 'project') return <ProjectPage pageData={pageData} />;
@@ -950,7 +1069,7 @@ export function BookPageContent({
           transition={{ duration: 0.3 }}
           className="shrink-0 font-serif text-[10px] italic tracking-[0.1em] leading-tight text-[#8f7242]"
         >
-          {pageData.chapter}
+          {pageData.type === 'skillsInventory' ? '' : pageData.chapter}
         </motion.p>
 
         <div className="page-body min-h-0 flex-1 overflow-visible">

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="title desc">
+  <title id="title">Three dimensional motion illustration</title>
+  <desc id="desc">An editorial isometric cube with orbiting motion lines.</desc>
+  <rect width="320" height="160" rx="8" fill="#f5ecd9"/>
+  <ellipse cx="160" cy="90" rx="92" ry="43" fill="none" stroke="#7655a8" stroke-width="2" stroke-dasharray="5 7" transform="rotate(-12 160 90)"/>
+  <path d="m160 38 42 24v48l-42 24-42-24V62z" fill="#f5ecd9" stroke="#7655a8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m160 38 42 24-42 25-42-25z" fill="#d9c4e5" stroke="#7655a8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 87v47M118 62l42 25 42-25" fill="none" stroke="#7655a8" stroke-width="3"/>
+  <circle cx="78" cy="57" r="5" fill="#d9ad75"/><circle cx="246" cy="112" r="5" fill="#8f343b"/>
+  <text x="160" y="151" text-anchor="middle" fill="#8f7242" font-family="Georgia,serif" font-size="10" letter-spacing="3">DEPTH / MOTION / FORM</text>
+</svg>

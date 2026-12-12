@@ -172,7 +172,6 @@ export const BOOKS_DATA = [
           heading: 'A small system with strict edges.',
           features: ['Invite-based temporary conversations', 'No registration', 'No persistent message storage', 'AES-GCM client encryption', 'Turnstile + input validation', 'Rate limiting'],
           contribution: 'The supplied project record does not specify an individual contribution breakdown.',
-          linkNote: 'No live demo or repository URL is present in the supplied project assets.',
         },
         right: {
           type: 'whiteboardStack',
@@ -180,7 +179,6 @@ export const BOOKS_DATA = [
           heading: 'The implementation ledger.',
           body: 'The verified technology record for the communication system.',
           tech: ['React 19', 'Vite', 'Node.js', 'Express.js', 'Socket.IO'],
-          linkNote: 'No live demo or repository URL is present in the supplied project assets.',
         },
       },
     ],
@@ -241,7 +239,6 @@ export const BOOKS_DATA = [
           chapter: 'Project 02 · Closing Note',
           heading: 'CLASSIFICATION: ARCHIVED',
           body: 'A security exercise documented as an operational sequence: authenticate, challenge, validate, advance.',
-          linkNote: 'No live demo or repository URL is present in the supplied project assets.',
         },
       },
     ],
@@ -301,7 +298,6 @@ export const BOOKS_DATA = [
           chapter: 'Project 03 · Closing Note',
           heading: 'OBSERVATION LOG: COMPLETE',
           body: 'Retrieve, align, compare, verify — the correspondence engine keeps each step visible.',
-          linkNote: 'No live demo or repository URL is present in the supplied project assets.',
         },
       },
     ],
@@ -361,7 +357,6 @@ export const BOOKS_DATA = [
           chapter: 'Project 04 · Closing Note',
           heading: 'ATLAS STATUS: OPERATIONAL',
           body: 'A field-facing view of a moving hazard, its consequences, and the resources positioned to respond.',
-          linkNote: 'No live demo or repository URL is present in the supplied project assets.',
         },
       },
     ],
@@ -378,49 +373,37 @@ export const BOOKS_DATA = [
     spreads: [
       {
         left: {
+          type: 'skillsEditorial',
+          visual: 'interface',
           chapter: 'Chapter I',
           heading: 'Core Interface',
           highlight: 'accessible foundations',
           body: 'Foundational web technologies for building semantic, responsive, and accessible foundations.',
         },
         right: {
-          chapter: 'Skills I of IV',
+          type: 'skillsInventory',
+          chapter: 'Skills I of V',
           heading: 'Core Interface',
           skillGroups: [
             {
               category: 'Core Interface',
-              items: ['JavaScript (ES6+)', 'React', 'Tailwind CSS', 'HTML5 / ARIA'],
+              items: ['JavaScript (ES6+)', 'React', 'Tailwind CSS', 'HTML5'],
             },
           ],
         },
       },
       {
         left: {
+          type: 'skillsEditorial',
+          visual: 'backend',
           chapter: 'Chapter II',
-          heading: '3D & Motion',
-          highlight: 'spatial choreography',
-          body: 'Real-time WebGL rendering and deterministic spatial choreography.',
-        },
-        right: {
-          chapter: 'Skills II of IV',
-          heading: '3D & Motion',
-          skillGroups: [
-            {
-              category: '3D & Motion',
-              items: ['Three.js', 'React Three Fiber', 'GSAP', 'Motion'],
-            },
-          ],
-        },
-      },
-      {
-        left: {
-          chapter: 'Chapter III',
           heading: 'Backend & Data',
           highlight: 'persistent services',
           body: 'Server architecture, relational data modeling, and persistent services.',
         },
         right: {
-          chapter: 'Skills III of IV',
+          type: 'skillsInventory',
+          chapter: 'Skills II of V',
           heading: 'Backend & Data',
           skillGroups: [
             {
@@ -432,18 +415,62 @@ export const BOOKS_DATA = [
       },
       {
         left: {
+          type: 'skillsEditorial',
+          visual: 'programming',
+          chapter: 'Chapter III',
+          heading: 'The Languages of Logic',
+          body: 'A small set of languages for learning how memory, structure, data, and mobile interfaces become working programs.',
+        },
+        right: {
+          type: 'skillsInventory',
+          chapter: 'Skills III of V',
+          heading: 'Programming Languages',
+          skillGroups: [
+            {
+              category: 'Programming Languages',
+              items: ['C', 'Java', 'Python', 'Flutter'],
+            },
+          ],
+        },
+      },
+      {
+        left: {
+          type: 'skillsEditorial',
+          visual: 'motion',
           chapter: 'Chapter IV',
+          heading: '3D & Motion',
+          highlight: 'spatial choreography',
+          body: 'Real-time 3D rendering and deterministic spatial choreography.',
+        },
+        right: {
+          type: 'skillsInventory',
+          chapter: 'Skills IV of V',
+          heading: '3D & Motion',
+          skillGroups: [
+            {
+              category: '3D & Motion',
+              items: ['Three.js', 'React Three Fiber', 'GSAP', 'Motion'],
+            },
+          ],
+        },
+      },
+      {
+        left: {
+          type: 'skillsEditorial',
+          visual: 'tooling',
+          chapter: 'Chapter V',
           heading: 'Tooling & Quality',
           highlight: 'production reliability',
           body: 'Build pipelines, profiling, and cross-device production reliability.',
         },
         right: {
-          chapter: 'Skills IV of IV',
+          type: 'skillsInventory',
+          chapter: 'Skills V of V',
           heading: 'Tooling & Quality',
           skillGroups: [
             {
               category: 'Tooling & Quality',
-              items: ['Vite', 'Git', 'WebGL Profiling', 'Responsive Design'],
+              items: ['Vite', 'Git', 'Socket.IO', 'Vercel'],
             },
           ],
         },
@@ -453,29 +480,57 @@ export const BOOKS_DATA = [
   {
     id: 'contact-volume',
     destination: 'contact',
-    title: 'Correspondence Ledger',
-    subtitle: 'Direct Contact & Links',
-    color: '#A67B51',
+    title: 'The Correspondence Journal',
+    subtitle: 'An Invitation to Write',
+    color: '#5A2025',
     position: [8.0, 0.85, 8.05],
     rotation: [-Math.PI / 2, 0, 0],
     dimensions: [0.05, 0.42, 0.3],
     spreads: [
       {
         left: {
-          chapter: 'Register',
-          heading: 'Initiate Correspondence',
-          highlight: 'select collaborations',
-          body: 'Placeholder: Open to select freelance engagements, technical advisory, and full-time product engineering roles.',
+          type: 'contactInvitation',
+          chapter: 'Page 01 / An Invitation',
+          heading: 'Every great idea begins with a conversation.',
+          body: 'The finest work often starts with a thoughtful note. If you have a question, an idea, or a problem worth exploring, this little journal is open.',
         },
         right: {
-          chapter: 'Channels',
-          heading: 'Direct Links',
-          links: {
-            Email: 'mailto:placeholder@example.com',
-            GitHub: 'https://github.com',
-            LinkedIn: 'https://linkedin.com',
-          },
-          note: 'Responses typically within 24–48 hours.',
+          type: 'contactWrite',
+          chapter: 'Page 02 / Write to Me',
+          heading: 'A letter, please.',
+          email: 'aryanthakur2307@gmail.com',
+        },
+      },
+      {
+        left: {
+          type: 'contactNetwork',
+          chapter: 'Page 03 / Across the Network',
+          heading: 'Correspondence elsewhere.',
+          links: [
+            { label: 'GitHub', href: 'https://github.com/aryancodedev' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aryanthakur2307/' },
+          ],
+        },
+        right: {
+          type: 'contactCollaborate',
+          chapter: 'Page 04 / Let\'s Collaborate',
+          heading: 'Bring a good question.',
+          body: 'Conversations about full-stack development, responsive interfaces, real-time systems, security-minded engineering, and turning ambitious ideas into working software are always welcome.',
+          interests: ['Full-stack products', 'Responsive interfaces', 'Real-time systems', 'Security-minded engineering'],
+        },
+      },
+      {
+        left: {
+          type: 'contactClosing',
+          chapter: 'Page 05 / Until We Meet Again',
+          heading: 'Until the next conversation.',
+          body: 'Keep exploring the Archive. There are more ideas waiting between its shelves.',
+        },
+        right: {
+          type: 'contactColophon',
+          chapter: 'A quiet postscript',
+          heading: 'With good intentions.',
+          body: 'Thank you for taking the time to read this far.',
         },
       },
     ],
@@ -483,7 +538,7 @@ export const BOOKS_DATA = [
 ];
 
 export const LOUNGE_TRACKS = [
-  { id: 'nocturne-1', title: 'Nocturne in Warm Walnut', duration: '3:42' },
-  { id: 'rain-study', title: 'Rain on Library Glass', duration: '4:18' },
-  { id: 'hearth-ambient', title: 'Evening Hearth & Strings', duration: '5:05' },
+  { id: 'nocturne-1', title: 'Erik Satie — Gymnopédie No. 1', duration: '3:42', src: '/audio/Erik Satie - Gymnopédie No.1.mp3' },
+  { id: 'rain-study', title: 'Ludovico Einaudi — Nuvole Bianche', duration: '4:18', src: '/audio/Ludovico Einaudi - Nuvole Bianche.mp3' },
+  { id: 'hearth-ambient', title: "Yann Tiersen — Comptine d'un autre été", duration: '5:05', src: "/audio/Yann Tiersen - Comptine d'un autre été (Amélie).mp3" },
 ];

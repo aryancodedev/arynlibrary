@@ -42,8 +42,15 @@
 }
 
 /* The physical page reserves a bottom band for folio controls. Project page
-   bodies are allowed to measure within the remaining paper area instead of
-   expanding underneath that band. */
+   bodies measure inside the remaining paper area instead of expanding under
+   that band. */
+.page-body {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
 .page-body > div {
   min-height: 0;
 }

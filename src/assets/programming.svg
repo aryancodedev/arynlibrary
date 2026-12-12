@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-labelledby="title desc">
+  <title id="title">Programming languages illustration</title>
+  <desc id="desc">A parchment-toned editorial illustration of code symbols, syntax lines, and a terminal cursor.</desc>
+  <rect width="320" height="160" rx="8" fill="#f5ecd9"/>
+  <path d="M22 24h276M22 138h276" stroke="#8f343b" stroke-opacity=".28"/>
+  <path d="M40 52h76M40 69h126M40 86h99M40 103h54" stroke="#5a2025" stroke-width="4" stroke-linecap="round" stroke-opacity=".72"/>
+  <path d="m190 52 18 18-18 18M242 52l-18 18 18 18" fill="none" stroke="#8f343b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 118h116" stroke="#d9ad75" stroke-width="3" stroke-dasharray="3 7"/>
+  <circle cx="50" cy="30" r="4" fill="#d9ad75"/><circle cx="66" cy="30" r="4" fill="#8f343b"/><circle cx="82" cy="30" r="4" fill="#5a2025"/>
+  <text x="160" y="145" text-anchor="middle" fill="#8f7242" font-family="Georgia,serif" font-size="8" letter-spacing="1.5">LOGIC / LANGUAGE / CRAFT</text>
+</svg>
