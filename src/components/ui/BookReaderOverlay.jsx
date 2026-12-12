@@ -40,7 +40,7 @@ export function BookReaderOverlay() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1b120e]/60 p-4"
+          className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#1b120e]/60 p-2 sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={book.title}
@@ -50,7 +50,7 @@ export function BookReaderOverlay() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.97 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="relative flex w-full max-w-2xl flex-col rounded-lg border border-[#38271F]/45 bg-[#F1E8D8] p-6 text-[#2A1C16] shadow-[0_24px_60px_rgba(12,8,5,0.55)] md:p-10"
+            className="relative my-2 flex max-h-[calc(100dvh-1rem)] w-full max-w-2xl flex-col overflow-y-auto rounded-lg border border-[#38271F]/45 bg-[#F1E8D8] p-4 text-[#2A1C16] shadow-[0_24px_60px_rgba(12,8,5,0.55)] sm:my-4 sm:p-6 md:p-10"
           >
             {/* Header */}
             <div className="flex items-start justify-between border-b border-[#38271F]/20 pb-4">

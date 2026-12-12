@@ -14,6 +14,8 @@ export const useLibraryStore = create((set, get) => ({
   animationStatus: 'idle',  // 'idle' | 'busy'
   tourCompleted: false,
   reducedMotion: Boolean(prefersReducedMotion),
+  qualityMode: 'auto',
+  qualityLevel: 'medium',
 
   // 3. Current Interaction
   interactionMode: 'none', // 'none' | 'dialogue' | 'shelf_browse' | 'book_reading' | 'music_lounge' | 'feedback_form'
@@ -39,11 +41,14 @@ export const useLibraryStore = create((set, get) => ({
 
   // 7. Feedback & Farewell
   feedbackSubmitted: false,
+  feedbackError: false,
 
   // Actions
   setNavigationStatus: (navigationStatus) => set({ navigationStatus }),
   setAnimationStatus: (animationStatus) => set({ animationStatus }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+  setQualityMode: (qualityMode) => set({ qualityMode }),
+  setQualityLevel: (qualityLevel) => set({ qualityLevel }),
 
   navigateTo: (destination) => {
     const { location, navigationStatus, animationStatus, visitedDestinations } = get();
@@ -120,4 +125,5 @@ export const useLibraryStore = create((set, get) => ({
     })),
 
   setFeedbackSubmitted: (feedbackSubmitted) => set({ feedbackSubmitted }),
+  setFeedbackError: (feedbackError) => set({ feedbackError }),
 }));

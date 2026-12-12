@@ -14,7 +14,10 @@ export function AudioController() {
   const updateMusic = useLibraryStore((s) => s.updateMusic);
 
   useEffect(() => {
-    updateMusic({ currentTrackId: LOUNGE_TRACKS[0].id, isPlaying: true });
+    // Select the first track without downloading or autoplaying it. Mobile
+    // browsers commonly block autoplay and should not pay the audio cost
+    // before the visitor opens the Reading Lounge.
+    updateMusic({ currentTrackId: LOUNGE_TRACKS[0].id, isPlaying: false });
   }, [updateMusic]);
 
   useEffect(() => {

@@ -78,11 +78,14 @@ export const SAFE_HUB_WAYPOINT = {
   target: [0, 1.5, -3.5],
 };
 
-export function getMobileAdjustedPosition(pos, target, isMobile) {
+export function getMobileAdjustedPosition(pos, target, isMobile, aspect = 1) {
   if (!isMobile) return pos;
   const p = new THREE.Vector3(...pos);
   const t = new THREE.Vector3(...target);
   const dir = p.clone().sub(t);
-  dir.multiplyScalar(1.18);
+  // Portrait phones have a narrower horizontal view, so their camera needs
+  // a larger distance based on the real canvas aspect ratio.
+  const distanceFactor = aspect < 0.68 ? 1.34 : aspect < 0.85 ? 1.24 : 1.18;
+  dir.multiplyScalar(distanceFactor);
   return t.clone().add(dir).toArray();
 }

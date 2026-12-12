@@ -2,14 +2,21 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getLibraryMaterials } from '../../utils/libraryMaterials';
+import { useLibraryStore } from '../../store/useLibraryStore';
 import { ReceptionistCharacter } from '../character/ReceptionistCharacter';
 
 function HeadAnchorProjector({ onProject }) {
   const { camera, size } = useThree();
   const vec = useMemo(() => new THREE.Vector3(0, 1.52, -4.65), []);
   const projected = useRef(new THREE.Vector3());
+  const elapsedRef = useRef(0);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    // The HTML dialogue does not need 60 projection updates per second.
+    // Throttling this also avoids a React state update storm on mobile GPUs.
+    elapsedRef.current += delta;
+    if (elapsedRef.current < 1 / 20) return;
+    elapsedRef.current = 0;
     camera.updateMatrixWorld();
     projected.current.copy(vec).project(camera);
     const x = (projected.current.x * 0.5 + 0.5) * size.width;
@@ -23,8 +30,9 @@ function HeadAnchorProjector({ onProject }) {
   return null;
 }
 
-export function ReceptionArea({ onAnchorProject }) {
+export function ReceptionArea({ quality = 'high', onAnchorProject }) {
   const mats = useMemo(() => getLibraryMaterials(), []);
+  const location = useLibraryStore((s) => s.location);
 
   return (
     <group>
@@ -108,12 +116,12 @@ export function ReceptionArea({ onAnchorProject }) {
       </group>
 
       {/* Warm Key, Gentle Fill & Subtle Rim Lighting for Receptionist */}
-      <pointLight position={[0.9, 2.25, -3.1]} intensity={7.5} distance={6} decay={1.8} color="#ffe8c8" />
-      <pointLight position={[-1.2, 1.85, -3.4]} intensity={3.8} distance={5} decay={1.8} color="#f3ead8" />
-      <pointLight position={[0, 2.25, -5.65]} intensity={4.5} distance={5} decay={1.8} color="#d4af6a" />
+      {quality !== 'low' && <pointLight position={[0.9, 2.25, -3.1]} intensity={7.5} distance={6} decay={1.8} color="#ffe8c8" />}
+      {quality === 'high' && <pointLight position={[-1.2, 1.85, -3.4]} intensity={3.8} distance={5} decay={1.8} color="#f3ead8" />}
+      {quality !== 'low' && <pointLight position={[0, 2.25, -5.65]} intensity={4.5} distance={5} decay={1.8} color="#d4af6a" />}
 
-      <ReceptionistCharacter />
-      {onAnchorProject && <HeadAnchorProjector onProject={onAnchorProject} />}
+      {location === 'reception' && <ReceptionistCharacter quality={quality} />}
+      {onAnchorProject && location === 'reception' && <HeadAnchorProjector onProject={onAnchorProject} />}
     </group>
   );
 }

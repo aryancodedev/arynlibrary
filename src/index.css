@@ -26,11 +26,50 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
     background-color: var(--color-walnut-950);
     color: var(--color-parchment-100);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  .safe-area-top {
+    padding-top: max(0.5rem, env(safe-area-inset-top));
+  }
+
+  .safe-area-bottom {
+    padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-bottom-offset {
+    bottom: max(1rem, calc(env(safe-area-inset-bottom) + 1rem));
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      min-width: 320px;
+    }
   }
 
   h1,

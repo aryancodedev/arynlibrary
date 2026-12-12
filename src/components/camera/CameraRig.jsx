@@ -10,7 +10,7 @@ import {
 import { useLibraryStore } from '../../store/useLibraryStore';
 
 export function CameraRig({ isMobile }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const rigPosRef = useRef(new THREE.Vector3(...WAYPOINTS.entrance.position));
   const targetPosRef = useRef(new THREE.Vector3(...WAYPOINTS.entrance.target));
   const activeTimelineRef = useRef(null);
@@ -37,7 +37,8 @@ export function CameraRig({ isMobile }) {
       safetyTimerRef.current = null;
     }
 
-    const destPos = getMobileAdjustedPosition(wp.position, wp.target, isMobile);
+    const aspect = size.width / Math.max(size.height, 1);
+    const destPos = getMobileAdjustedPosition(wp.position, wp.target, isMobile, aspect);
     const destTarget = wp.target;
 
     const finishTransition = () => {
@@ -92,7 +93,8 @@ export function CameraRig({ isMobile }) {
     const prevWp = previousLocation ? WAYPOINTS[previousLocation] : null;
 
     if (isDirectEntry) {
-      extraDuration += addSegment([0, 2.2, 6.0], [0, 1.55, -4.65], 1.8, 'power2.in');
+      const entryPos = getMobileAdjustedPosition([0, 2.2, 6.0], [0, 1.55, -4.65], isMobile, aspect);
+      extraDuration += addSegment(entryPos, [0, 1.55, -4.65], 1.8, 'power2.in');
     } else {
       // Back out cleanly through the previous aisle before crossing the hall
       if (prevWp?.aisleEntry && location !== previousLocation) {
@@ -148,7 +150,16 @@ export function CameraRig({ isMobile }) {
       tl.kill();
       if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
     };
-  }, [location, previousLocation, navigationStatus, reducedMotion, isMobile, completeNavigation]);
+  }, [location, previousLocation, navigationStatus, reducedMotion, isMobile, completeNavigation, size.width, size.height]);
+
+  useEffect(() => {
+    const aspect = size.width / Math.max(size.height, 1);
+    const nextFov = isMobile ? (aspect < 0.68 ? 64 : 58) : 45;
+    if (camera.fov !== nextFov) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [camera, isMobile, size.width, size.height]);
 
   useFrame(() => {
     camera.position.copy(rigPosRef.current);

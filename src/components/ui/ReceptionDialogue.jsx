@@ -26,16 +26,25 @@ export function ReceptionDialogue({ headPos }) {
 
   const [draftName, setDraftName] = useState(visitorName);
   const [viewport, setViewport] = useState(() => ({
-    w: typeof window !== 'undefined' ? window.innerWidth : 1280,
-    h: typeof window !== 'undefined' ? window.innerHeight : 720,
+    w: typeof window !== 'undefined' ? window.visualViewport?.width || window.innerWidth : 1280,
+    h: typeof window !== 'undefined' ? window.visualViewport?.height || window.innerHeight : 720,
   }));
 
   useEffect(() => {
     const onResize = () => {
-      setViewport({ w: window.innerWidth, h: window.innerHeight });
+      setViewport({
+        w: window.visualViewport?.width || window.innerWidth,
+        h: window.visualViewport?.height || window.innerHeight,
+      });
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
+    };
   }, []);
 
   const isVisible = location === 'reception' && navigationStatus === 'idle';
@@ -212,7 +221,7 @@ export function ReceptionDialogue({ headPos }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.3 }}
-                className="pointer-events-auto absolute inset-x-4 bottom-4 flex flex-col items-center gap-2"
+                className="pointer-events-auto safe-bottom-offset absolute inset-x-4 flex flex-col items-center gap-2"
               >
                 <div className="grid w-full max-w-sm grid-cols-2 gap-2">
                   {PRIMARY_CHOICES.map((item) => (
@@ -220,7 +229,7 @@ export function ReceptionDialogue({ headPos }) {
                       key={item.id}
                       type="button"
                       onClick={() => navigateTo(item.id)}
-                      className="rounded-lg border border-[#38271F]/35 bg-[#F1E8D8] px-3.5 py-2.5 text-left text-[#2A1C16] shadow-[0_6px_18px_rgba(20,14,10,0.22)]"
+                      className="min-h-11 rounded-lg border border-[#38271F]/35 bg-[#F1E8D8] px-3.5 py-2.5 text-left text-[#2A1C16] shadow-[0_6px_18px_rgba(20,14,10,0.22)]"
                     >
                       <span className="block font-serif text-[11px] italic text-[#8f7242]">
                         {item.subtitle}

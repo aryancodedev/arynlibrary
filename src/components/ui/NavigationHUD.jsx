@@ -10,6 +10,10 @@ export function NavigationHUD() {
   const navigateTo = useLibraryStore((s) => s.navigateTo);
   const skipTour = useLibraryStore((s) => s.skipTour);
   const setReducedMotion = useLibraryStore((s) => s.setReducedMotion);
+  const qualityMode = useLibraryStore((s) => s.qualityMode);
+  const qualityLevel = useLibraryStore((s) => s.qualityLevel);
+  const setQualityMode = useLibraryStore((s) => s.setQualityMode);
+  const setQualityLevel = useLibraryStore((s) => s.setQualityLevel);
   const music = useLibraryStore((s) => s.music);
   const updateMusic = useLibraryStore((s) => s.updateMusic);
 
@@ -19,17 +23,28 @@ export function NavigationHUD() {
     location === 'entrance' ||
     (location === 'reception' && navigationStatus === 'traveling');
 
+  const cycleQuality = () => {
+    if (qualityMode === 'auto') {
+      setQualityMode('manual');
+      setQualityLevel(qualityLevel === 'high' ? 'medium' : qualityLevel);
+      return;
+    }
+    if (qualityLevel === 'high') setQualityLevel('medium');
+    else if (qualityLevel === 'medium') setQualityLevel('low');
+    else setQualityMode('auto');
+  };
+
   return (
     <div className="pointer-events-none fixed inset-0 z-40">
       {/* Discreet Top Controls */}
-      <div className="flex items-start justify-between gap-2 p-2 sm:items-center sm:p-4 md:p-6">
+      <div className="safe-area-top flex items-start justify-between gap-2 p-2 sm:items-center sm:p-4 md:p-6">
         <div className="pointer-events-auto flex items-center gap-3">
           {location !== 'entrance' && location !== 'reception' && (
             <button
               type="button"
               disabled={isLocked}
               onClick={() => navigateTo('reception')}
-              className="rounded-lg border border-[#38271F]/60 bg-[#F1E8D8]/92 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#2A1C16] shadow-sm transition hover:border-[#A88955] hover:bg-[#F1E8D8] disabled:opacity-50 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
+              className="min-h-11 rounded-lg border border-[#38271F]/60 bg-[#F1E8D8]/92 px-2.5 py-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-[#2A1C16] shadow-sm transition hover:border-[#A88955] hover:bg-[#F1E8D8] disabled:opacity-50 sm:min-h-0 sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.16em]"
             >
               <span className="sm:hidden">Reception</span>
               <span className="hidden sm:inline">Return to Reception</span>
@@ -69,7 +84,7 @@ export function NavigationHUD() {
             <button
               type="button"
               onClick={skipTour}
-              className="rounded-lg border border-[#A88955]/45 bg-[#2A1C16]/75 px-2 py-1.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#E5D7BE] transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:px-3.5 sm:text-[10px] sm:tracking-[0.18em]"
+            className="min-h-11 rounded-lg border border-[#A88955]/45 bg-[#2A1C16]/75 px-2 py-1.5 text-[9px] font-medium uppercase tracking-[0.1em] text-[#E5D7BE] transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:min-h-0 sm:px-3.5 sm:text-[10px] sm:tracking-[0.18em]"
             >
               <span className="sm:hidden">Skip</span>
               <span className="hidden sm:inline">Skip Entrance</span>
@@ -80,10 +95,19 @@ export function NavigationHUD() {
             type="button"
             onClick={() => setReducedMotion(!reducedMotion)}
             aria-pressed={reducedMotion}
-            className="rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-2 py-1.5 text-[9px] uppercase tracking-[0.08em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:px-3 sm:text-[10px] sm:tracking-[0.15em]"
+            className="min-h-11 rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-2 py-1.5 text-[9px] uppercase tracking-[0.08em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8] sm:min-h-0 sm:px-3 sm:text-[10px] sm:tracking-[0.15em]"
           >
             <span className="sm:hidden">{reducedMotion ? 'Reduced' : 'Motion'}</span>
             <span className="hidden sm:inline">{reducedMotion ? 'Motion: Reduced' : 'Motion: Full'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={cycleQuality}
+            aria-label="Change rendering quality"
+            className="hidden min-h-11 rounded-lg border border-[#38271F]/55 bg-[#2A1C16]/70 px-3 py-1.5 text-[9px] uppercase tracking-[0.08em] text-[#E5D7BE]/80 transition hover:border-[#A88955] hover:text-[#F1E8D8] md:block md:min-h-0 md:text-[10px] md:tracking-[0.15em]"
+          >
+            Quality: {qualityMode === 'auto' ? 'Auto' : qualityLevel}
           </button>
         </div>
       </div>

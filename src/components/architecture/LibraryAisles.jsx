@@ -1,6 +1,8 @@
 import { BookshelfUnit } from './BookshelfUnit';
+import { useLibraryStore } from '../../store/useLibraryStore';
 
 export function LibraryAisles() {
+  const qualityLevel = useLibraryStore((s) => s.qualityLevel);
   return (
     <group>
       {/* ===================================================================
@@ -105,7 +107,7 @@ export function LibraryAisles() {
         doubleSided
         hasLadder
       />
-      <pointLight position={[-5.2, 3.1, -2.0]} intensity={11} distance={9} decay={1.65} color="#f5d8a6" />
+      {qualityLevel !== 'low' && <pointLight position={[-5.2, 3.1, -2.0]} intensity={11} distance={9} decay={1.65} color="#f5d8a6" />}
 
       {/* East Wing Aisle — Freestanding Double-Sided Rows (Z = -2.0) */}
       <BookshelfUnit
@@ -145,7 +147,7 @@ export function LibraryAisles() {
         seedOffset={24}
         doubleSided
       />
-      <pointLight position={[5.2, 3.1, -2.0]} intensity={11} distance={9} decay={1.65} color="#f5d8a6" />
+      {qualityLevel !== 'low' && <pointLight position={[5.2, 3.1, -2.0]} intensity={11} distance={9} decay={1.65} color="#f5d8a6" />}
 
       {/* North Wing Aisle — Freestanding Double-Sided Rows (X = 0, Visible Behind Reception) */}
       <BookshelfUnit
@@ -185,7 +187,7 @@ export function LibraryAisles() {
         doubleSided
         hasLadder
       />
-      <pointLight position={[0, 3.2, -8.5]} intensity={12} distance={9} decay={1.65} color="#f5d8a6" />
+      {qualityLevel !== 'low' && <pointLight position={[0, 3.2, -8.5]} intensity={12} distance={9} decay={1.65} color="#f5d8a6" />}
 
       {/* Southeast Contact Passage (Z = +8.0, X = +4.4) */}
       <BookshelfUnit

@@ -2,6 +2,7 @@ import { useGLTF } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 import { Component, Suspense, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import { useLibraryStore } from '../../store/useLibraryStore';
 
 class CharacterErrorBoundary extends Component {
   constructor(props) {
@@ -77,10 +78,11 @@ function enhanceMaterial(mat) {
   return mat;
 }
 
-function RiggedReceptionistModel() {
+function RiggedReceptionistModel({ quality }) {
   const { scene } = useGLTF('/models/receptionist.glb');
   const bonesRef = useRef({});
   const timeRef = useRef(0);
+  const location = useLibraryStore((s) => s.location);
 
   const deltaQuat = useMemo(() => new THREE.Quaternion(), []);
   const deltaEuler = useMemo(() => new THREE.Euler(), []);
@@ -105,7 +107,7 @@ function RiggedReceptionistModel() {
       if (obj.isMesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
-        obj.frustumCulled = false;
+        obj.frustumCulled = true;
 
         if (!obj.userData.materialsEnhanced) {
           if (Array.isArray(obj.material)) {
@@ -138,6 +140,7 @@ function RiggedReceptionistModel() {
   };
 
   useFrame((_, delta) => {
+    if (location !== 'reception' || quality === 'low') return;
     timeRef.current += delta;
     const t = timeRef.current;
     const breath = Math.sin(t * 1.35);
@@ -191,14 +194,13 @@ function RiggedReceptionistModel() {
   );
 }
 
-export function ReceptionistCharacter() {
+export function ReceptionistCharacter({ quality = 'high' }) {
   return (
     <CharacterErrorBoundary>
       <Suspense fallback={null}>
-        <RiggedReceptionistModel />
+      <RiggedReceptionistModel quality={quality} />
       </Suspense>
     </CharacterErrorBoundary>
   );
 }
 
-useGLTF.preload('/models/receptionist.glb');

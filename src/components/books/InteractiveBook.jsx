@@ -64,7 +64,7 @@ function createPortraitPageGeometry(pageW, pageH, side) {
  * subdivided page mesh. Native loading is more reliable here than routing the
  * image through an intermediate HTML canvas.
  */
-function usePortraitPageTexture(imageSrc, name, role, enabled) {
+function usePortraitPageTexture(imageSrc, name, role, enabled, anisotropy = 1) {
   const [texture, setTexture] = useState(null);
 
   useEffect(() => {
@@ -83,7 +83,7 @@ function usePortraitPageTexture(imageSrc, name, role, enabled) {
           return;
         }
         loadedTexture.colorSpace = THREE.SRGBColorSpace;
-        loadedTexture.anisotropy = 8;
+        loadedTexture.anisotropy = anisotropy;
         loadedTexture.minFilter = THREE.LinearMipmapLinearFilter;
         loadedTexture.magFilter = THREE.LinearFilter;
         loadedTexture.generateMipmaps = true;
@@ -100,7 +100,7 @@ function usePortraitPageTexture(imageSrc, name, role, enabled) {
       disposed = true;
       tex.dispose();
     };
-  }, [enabled, imageSrc, name, role]);
+  }, [enabled, imageSrc, name, role, anisotropy]);
 
   useEffect(() => {
     return () => {
@@ -208,7 +208,7 @@ function TurningPage3D({ direction, pageW, pageH, texture, onComplete, reducedMo
 }
 
 export function InteractiveBook({ book }) {
-  const { camera, size } = useThree();
+  const { camera, size, gl } = useThree();
   const groupRef = useRef();
   const leftWingRef = useRef();
   const rightWingRef = useRef();
@@ -225,6 +225,7 @@ export function InteractiveBook({ book }) {
   const currentPage = useLibraryStore((s) => s.currentPage);
   const setCurrentPage = useLibraryStore((s) => s.setCurrentPage);
   const reducedMotion = useLibraryStore((s) => s.reducedMotion);
+  const qualityLevel = useLibraryStore((s) => s.qualityLevel);
   const selectBook = useLibraryStore((s) => s.selectBook);
   const setBookState = useLibraryStore((s) => s.setBookState);
   const setAnimationStatus = useLibraryStore((s) => s.setAnimationStatus);
@@ -266,19 +267,25 @@ export function InteractiveBook({ book }) {
   const spreads = book.spreads || [];
   const activeSpread = spreads[currentPage] || spreads[0];
   const isPortraitRight = Boolean(isOpen && activeSpread?.right?.type === 'portrait');
+  const portraitAnisotropy = Math.min(
+    qualityLevel === 'high' ? 8 : 2,
+    gl.capabilities.getMaxAnisotropy()
+  );
 
   const portraitTexture = usePortraitPageTexture(
     activeSpread?.right?.imageSrc,
     activeSpread?.right?.captionName,
     activeSpread?.right?.captionRole,
-    isPortraitRight
+    isPortraitRight,
+    portraitAnisotropy
   );
   const isPortraitLeft = Boolean(isOpen && activeSpread?.left?.type === 'portrait');
   const leftPortraitTexture = usePortraitPageTexture(
     activeSpread?.left?.imageSrc,
     activeSpread?.left?.captionName,
     activeSpread?.left?.captionRole,
-    isPortraitLeft
+    isPortraitLeft,
+    portraitAnisotropy
   );
 
   const handleTurnNext = useCallback(() => {
@@ -357,7 +364,8 @@ export function InteractiveBook({ book }) {
       const extractedPos = slotPos.clone().add(extractOffset);
 
       const isMobileView = size.width < 640;
-      const readDist = isMobileView ? 1.28 : 0.74;
+      const aspect = size.width / Math.max(size.height, 1);
+      const readDist = isMobileView ? (aspect < 0.68 ? 1.48 : 1.3) : 0.74;
       const camForward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       const readPos = camera.position.clone().add(camForward.multiplyScalar(readDist));
       const readEuler = new THREE.Euler().setFromQuaternion(camera.quaternion);
@@ -467,6 +475,7 @@ export function InteractiveBook({ book }) {
     book.rotation,
     camera,
     size.width,
+    size.height,
     reducedMotion,
     setBookState,
     setAnimationStatus,

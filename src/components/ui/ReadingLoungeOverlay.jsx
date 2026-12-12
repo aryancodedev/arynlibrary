@@ -10,7 +10,9 @@ export function ReadingLoungeOverlay() {
   const music = useLibraryStore((s) => s.music);
   const updateMusic = useLibraryStore((s) => s.updateMusic);
   const feedbackSubmitted = useLibraryStore((s) => s.feedbackSubmitted);
+  const feedbackError = useLibraryStore((s) => s.feedbackError);
   const setFeedbackSubmitted = useLibraryStore((s) => s.setFeedbackSubmitted);
+  const setFeedbackError = useLibraryStore((s) => s.setFeedbackError);
   const navigateTo = useLibraryStore((s) => s.navigateTo);
 
   const [feedbackText, setFeedbackText] = useState('');
@@ -28,8 +30,18 @@ export function ReadingLoungeOverlay() {
 
   const handleSubmitFeedback = (e) => {
     e.preventDefault();
-    setFeedbackSubmitted(true);
-    setShowThankYou(true);
+    try {
+      const trimmedFeedback = feedbackText.trim();
+      if (trimmedFeedback) {
+        const existingNotes = JSON.parse(localStorage.getItem('royal-archive-notes') || '[]');
+        localStorage.setItem('royal-archive-notes', JSON.stringify([...existingNotes, { note: trimmedFeedback, createdAt: new Date().toISOString() }]));
+      }
+      setFeedbackError(false);
+      setFeedbackSubmitted(true);
+      setShowThankYou(true);
+    } catch {
+      setFeedbackError(true);
+    }
   };
 
   return (
@@ -48,7 +60,9 @@ export function ReadingLoungeOverlay() {
                 Thank you for visiting{visitorName ? `, ${visitorName}` : ''}.
               </p>
               <p className="mt-1.5 font-sans text-xs text-[#38271F]/80">
-                {feedbackSubmitted
+                {feedbackError
+                  ? 'We could not save that note on this device. Please try again.'
+                  : feedbackSubmitted
                   ? 'Your note has been recorded in the archive guestbook.'
                   : 'You are always welcome back in the Royal Archive.'}
               </p>
@@ -125,12 +139,12 @@ export function ReadingLoungeOverlay() {
                     />
                   </label>
 
-                  <form onSubmit={handleSubmitFeedback} className="flex gap-2">
+                  <form onSubmit={handleSubmitFeedback} className="flex flex-col gap-2 sm:flex-row">
                     <input
                       type="text"
                       value={feedbackText}
                       onChange={(e) => setFeedbackText(e.target.value)}
-                      placeholder="Leave an optional note for the archive..."
+                      placeholder="Optional note for the archive"
                       aria-label="Optional feedback"
                       className="min-w-0 flex-1 rounded border border-[#38271F]/30 bg-[#FAF6EE] px-3 py-1.5 font-sans text-xs text-[#2A1C16] placeholder:text-[#38271F]/45 focus:border-[#A88955] focus:outline-none"
                     />

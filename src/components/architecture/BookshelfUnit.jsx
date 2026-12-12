@@ -1,6 +1,8 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { getLibraryMaterials } from '../../utils/libraryMaterials';
+import { useLibraryStore } from '../../store/useLibraryStore';
+import { QUALITY_PROFILES } from '../../utils/deviceTier';
 
 const CURATED_PALETTE = [
   '#5C1D24', // Burgundy
@@ -32,12 +34,16 @@ export function BookshelfUnit({
   const bandMeshRef = useRef();
   const plateMeshRef = useRef();
   const mats = useMemo(() => getLibraryMaterials(), []);
-
-  const shelfLevels = [0.42, 1.32, 2.22, 3.12];
+  const qualityLevel = useLibraryStore((s) => s.qualityLevel);
+  const profile = QUALITY_PROFILES[qualityLevel] || QUALITY_PROFILES.medium;
+  const shelfLevels = useMemo(
+    () => (qualityLevel === 'low' ? [0.42, 2.22] : [0.42, 1.32, 2.22, 3.12]),
+    [qualityLevel]
+  );
 
   const bookLayout = useMemo(() => {
     const items = [];
-    const sides = doubleSided ? [1, -1] : [1];
+    const sides = doubleSided && qualityLevel !== 'low' ? [1, -1] : [1];
     let idx = 0;
 
     sides.forEach((sideSign) => {
@@ -50,6 +56,12 @@ export function BookshelfUnit({
           const r2 = seededRandom(seedOffset * 100 + idx * 7 + 2);
           const r3 = seededRandom(seedOffset * 100 + idx * 7 + 3);
           const r4 = seededRandom(seedOffset * 100 + idx * 7 + 4);
+
+          if (profile.shelfDensity < 1 && r1 > profile.shelfDensity) {
+            cursorX += 0.16;
+            idx++;
+            continue;
+          }
 
           const zBase = sideSign * (doubleSided ? depth * 0.24 : 0.08);
 
@@ -110,7 +122,7 @@ export function BookshelfUnit({
     });
 
     return items;
-  }, [width, depth, seedOffset, doubleSided]);
+  }, [width, depth, seedOffset, doubleSided, qualityLevel, profile.shelfDensity, shelfLevels]);
 
   useLayoutEffect(() => {
     if (!bookMeshRef.current || !bandMeshRef.current || !plateMeshRef.current) return;
@@ -222,7 +234,7 @@ export function BookshelfUnit({
       )}
 
       {/* Optional Rolling Wooden Library Ladder */}
-      {hasLadder && (
+      {hasLadder && qualityLevel !== 'low' && (
         <group position={[width * 0.26, 0, depth / 2 + 0.34]} rotation={[-0.14, 0, 0]}>
           {[-0.2, 0.2].map((lx, i) => (
             <mesh key={i} position={[lx, (height - 0.4) / 2, 0]} material={mats.agedOak} castShadow>

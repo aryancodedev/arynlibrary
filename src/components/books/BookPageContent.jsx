@@ -693,6 +693,8 @@ export function BookPageContent({
               <img
                 src={pageData.imageSrc}
                 alt={pageData.captionName}
+                loading="lazy"
+                decoding="async"
                 className="h-[248px] w-full object-cover object-top"
               />
             </motion.div>
