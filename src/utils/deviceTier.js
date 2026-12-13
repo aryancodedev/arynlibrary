@@ -73,7 +73,10 @@ export function detectDeviceTier() {
     };
   }
 
-  if (isMobile || cores <= 6 || memory <= 6) {
+  // A laptop/desktop has enough viewport space to make reduced rendering
+  // quality immediately visible. Keep desktop users on the full scene by
+  // default; the runtime governor can still step down to medium if needed.
+  if (isMobile) {
     return {
       tier: 'medium',
       quality: 'medium',

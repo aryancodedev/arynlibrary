@@ -16,7 +16,7 @@ function PageVisibility({ onChange }) {
   return null;
 }
 
-function PerformanceGovernor({ qualityMode, qualityLevel, onQualityChange }) {
+function PerformanceGovernor({ qualityMode, qualityLevel, onQualityChange, isMobile }) {
   const { gl } = useThree();
   const sampleRef = useRef({ total: 0, frames: 0, elapsed: 0 });
 
@@ -40,7 +40,11 @@ function PerformanceGovernor({ qualityMode, qualityLevel, onQualityChange }) {
     samples.total = 0;
     samples.frames = 0;
 
-    if (average > 0.034 && qualityLevel !== 'low') {
+    // Never show the low-detail scene on a laptop or desktop. Medium is the
+    // desktop safety floor when a slower machine cannot sustain high quality.
+    const minimumQuality = isMobile ? 'low' : 'medium';
+
+    if (average > 0.034 && qualityLevel !== minimumQuality) {
       onQualityChange(qualityLevel === 'high' ? 'medium' : 'low');
     } else if (average < 0.018 && qualityLevel !== 'high') {
       onQualityChange(qualityLevel === 'low' ? 'medium' : 'high');
@@ -112,6 +116,7 @@ export function LibraryCanvas({ deviceTier, onAnchorProject }) {
           qualityMode={qualityMode}
           qualityLevel={qualityLevel}
           onQualityChange={setQualityLevel}
+          isMobile={deviceTier.isMobile}
         />
         <color attach="background" args={['#1c1410']} />
         <fog attach="fog" args={['#1c1410', 22, 48]} />
